@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candy Tier List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lab-top-nav" style="background:#0b3d91;color:#fff;padding:8px 12px;position:sticky;top:0;z-index:999">
+  <a href="../../index.html" style="color:#fff;font-weight:700;text-decoration:none;margin-right:12px">Home</a>
+  <a href="../index.html" style="color:#fff;text-decoration:none">All Labs</a>
+</div>
+
+  <nav>
+    <a href="tierlist.html">Tier List</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <form id="myform">
+    <h1>Contact us</h1>
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name" placeholder="Your name" required><br><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" placeholder="Your email" required><br><br>
+
+    <label for="comment">Your Thoughts:</label><br>
+    <textarea id="comment" name="comment" rows="4" cols="40"></textarea><br><br>
+
+    <div>
+      <p> What is your favorite tier?</p>
+      <label><input type="radio" name="title" value="A"> A</label>
+      <label><input type="radio" name="title" value="B"> B</label>
+      <label><input type="radio" name="title" value="C"> C</label>
+      <label><input type="radio" name="title" value="D"> D</label>
+      <label><input type="radio" name="title" value="E"> E</label>
+    </div>
+    <br>
+    <div>
+      <label for="favorite-candy">Pick your favorite candy</label>
+      <br>
+      <select id="favorite-candy" name="favorite-candy">
+        <option value="Milky Way">Milky Way</option>
+        <option value="Butterfinger">Butterfinger</option>
+        <option value="Hershey's">Hershey's</option>
+        <option value="Crunch">Crunch</option>
+        <option value="Reese's">Reese's</option>
+        <option value="Snickers">Snickers</option>
+        <option value="KitKat">KitKat</option>
+        <option value="Twix">Twix</option>
+        <option value="Skittles">Skittles</option>
+        <option value="Starburst">Starburst</option>
+        <option value="Musketeers">Musketeers</option>
+        <option value="Almond Joy">Almond Joy</option>
+        <option value="Tootsie Roll">Tootsie Roll</option>
+        <option value="Candy Corn">Candy Corn</option>
+        <option value="Jawbreakers">Jawbreakers</option>
+        <option value="Peeps">Peeps</option>
+        <option value="Black Licorice">Black Licorice</option>
+        <option value="Wax Bottles">Wax Bottles</option>
+        <option value="Wafers">Wafers</option>
+        <option value="Good & Plenty">Good & Plenty</option>
+      </select>
+    </div>
+    <br>
+    <div>
+      <input type="checkbox" id="subscribe" name="subscribe">
+      <label for="subscribe">Subscribe to our newsletter</label>
+    </div>
+
+    <br><br>
+   
+    <div>
+      <input type="reset">
+      <input type="submit">
+    </div>
+  </form>
+
+  <script>
+    document.getElementById('myform').addEventListener('submit', function(event) {
+      event.preventDefault(); 
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const newsletter = document.getElementById('subscribe').checked ? 'yes' : 'no';
+      const comments = document.getElementById('comment').value;
+
+      const data = `Name: ${name}\nEmail: ${email}\nJoin Newsletter: ${newsletter}\nComments: ${comments}`;
+      
+      const blob = new Blob([data], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'form-data-from-' + name + '.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
